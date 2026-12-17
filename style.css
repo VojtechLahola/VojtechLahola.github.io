@@ -22,6 +22,7 @@
   --sage: #e3ebdc;
   --mist: #f3f7ef;
   --ginger: #f3a54e;
+  --rust: #9c5b2a;
   --ginger-light: #fcd9a8;
 }
 
@@ -73,6 +74,8 @@ a {
 }
 
 .wrap {
+  position: relative;
+  z-index: 1;
   width: min(1160px, 100% - 2 * clamp(20px, 5vw, 64px));
   margin-inline: auto;
 }
@@ -80,6 +83,7 @@ a {
 /* Úvod */
 /* Úvod vyplní celou obrazovku, projekty se objeví až po posunutí. */
 .hero {
+  overflow-x: clip;
   display: flex;
   min-height: 100vh;
   min-height: 100svh;
@@ -168,6 +172,32 @@ h1 {
   background: var(--ginger);
 }
 
+/* Malá ouška na tlačítku formuláře. */
+.button-primary {
+  position: relative;
+  margin-top: 8px;
+}
+
+.button-primary::before,
+.button-primary::after {
+  position: absolute;
+  top: -15px;
+  width: 26px;
+  height: 20px;
+  background: inherit;
+  clip-path: polygon(22% 0, 100% 100%, 0 100%);
+  content: "";
+}
+
+.button-primary::before {
+  left: 9px;
+}
+
+.button-primary::after {
+  right: 9px;
+  transform: scaleX(-1);
+}
+
 .button:disabled {
   cursor: wait;
   opacity: 0.6;
@@ -175,7 +205,8 @@ h1 {
 
 /* Kočka dne */
 .cat {
-  width: min(100%, 440px);
+  width: min(100% - 60px, 440px);
+  margin-inline: auto;
 }
 
 .cat-ears {
@@ -222,6 +253,32 @@ h1 {
   visibility: hidden;
 }
 
+/* Vousky vyrůstají z rámečku a přesahují ho do stran. */
+.whiskers {
+  position: absolute;
+  top: 52%;
+  width: 17%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--ginger-light);
+  stroke-width: 5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.whiskers-left {
+  right: 98%;
+  margin-right: -4%;
+  transform-origin: 100% 50%;
+}
+
+.whiskers-right {
+  left: 98%;
+  margin-left: -4%;
+  scale: -1 1;
+  transform-origin: 50% 50%;
+}
+
 .cat-message {
   position: absolute;
   inset: 14px;
@@ -241,106 +298,139 @@ h1 {
   text-align: center;
 }
 
+/* Tlapky leží nad barvou sekcí, ale pod vším obsahem. */
+main {
+  overflow-x: clip;
+}
+
+.paw-anchor {
+  position: relative;
+  height: 0;
+}
+
+.paw {
+  position: absolute;
+  z-index: -1;
+  width: var(--size);
+  aspect-ratio: 1;
+  fill: var(--rust);
+  pointer-events: none;
+}
+
+.paw-anchor .paw,
+.contact > .paw {
+  z-index: 0;
+}
+
+/* --size: velké clamp(), drobné v px. Druhá hodnota rotate je natočení kroku. */
+.paw-h1 { --size: 64px; top: 17%; left: 47%; transform: rotate(38deg); }
+.paw-h2 { --size: 92px; top: 25%; left: 53%; transform: rotate(52deg); }
+.paw-a1 { --size: clamp(180px, 23vw, 400px); top: -8vw; left: -5vw; transform: rotate(34deg); }
+.paw-a2 { --size: clamp(64px, 7vw, 120px); top: -7vw; left: 27vw; transform: rotate(64deg); }
+.paw-a3 { --size: clamp(50px, 5vw, 84px); top: -1vw; left: 38vw; transform: rotate(82deg); }
+.paw-p1 { --size: clamp(130px, 17vw, 290px); top: -9%; right: calc(var(--size) * -0.85); transform: rotate(-28deg); }
+.paw-p2 { --size: clamp(54px, 5vw, 80px); right: 4%; bottom: -9%; transform: rotate(-140deg); }
+.paw-p3 { --size: clamp(170px, 21vw, 360px); top: 22%; left: calc(var(--size) * -0.92); transform: rotate(18deg); }
+.paw-p4 { --size: clamp(60px, 6vw, 100px); bottom: -13%; left: 34%; transform: rotate(118deg); }
+.paw-p5 { --size: clamp(120px, 14vw, 240px); right: calc(var(--size) * -0.8); bottom: -14%; transform: rotate(-12deg); }
+.paw-p6 { --size: clamp(48px, 4.5vw, 72px); top: -10%; right: 14%; transform: rotate(150deg); }
+.paw-b1 { --size: clamp(170px, 20vw, 340px); top: -11vw; left: 6vw; transform: rotate(-22deg); }
+.paw-b2 { --size: clamp(56px, 6vw, 100px); top: -3vw; left: 33vw; transform: rotate(16deg); }
+.paw-c1 { --size: clamp(180px, 24vw, 410px); bottom: -80px; left: 1vw; transform: rotate(14deg); }
+.paw-c2 { --size: clamp(58px, 6vw, 104px); bottom: 18%; left: 29vw; transform: rotate(48deg); }
+.paw-c3 { --size: clamp(120px, 13vw, 220px); top: -3vw; right: -3vw; transform: rotate(-36deg); }
+
+/* Na mobilu je méně místa, drobné tlapky by lezly do textu. */
+@media (max-width: 759px) {
+  .paw-h1,
+  .paw-h2,
+  .paw-a2,
+  .paw-a3,
+  .paw-p6,
+  .paw-b2,
+  .paw-c2 {
+    display: none;
+  }
+}
+
 /* Projekty */
 .projects-section {
-  padding-top: clamp(40px, 6vw, 72px);
-  padding-bottom: clamp(64px, 9vw, 112px);
+  padding-block: clamp(40px, 6vw, 72px) clamp(80px, 11vw, 150px);
   color: var(--mist);
 }
 
 .projects {
   display: grid;
-  gap: 20px;
-  margin: 28px 0 0;
+  gap: clamp(64px, 9vw, 120px);
+  margin: 40px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.tile {
+.project {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 32px;
-  color: var(--forest-deep);
+  display: grid;
+  gap: 26px;
 }
 
-.tile-city {
-  background: var(--sage);
+/* Snímky vypadají jako vytištěné fotky, každá položená trochu jinak. */
+.shot {
+  position: relative;
+  display: block;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--mist);
+  box-shadow: 0 18px 40px -12px rgb(8 26 19 / 0.6);
+  transform: rotate(var(--tilt));
+  transition: transform 300ms ease-out;
 }
 
-.tile-order {
-  background: var(--ginger);
-}
-
-.tile-casino {
-  color: var(--mist);
-  background: var(--forest-deep);
-}
-
-.art {
+.shot img {
   display: block;
   width: 100%;
+  height: auto;
+  border-radius: 2px;
 }
 
-.tile-order .art,
-.tile-casino .art {
-  max-width: 400px;
-  margin: 18px auto 0;
+.paw-stamp {
+  --size: clamp(52px, 5.5vw, 78px);
+  z-index: 1;
+  fill: var(--ginger);
 }
 
-.tile-text {
-  padding: 22px 28px 28px;
-}
+.project:nth-child(1) { --tilt: -1.8deg; }
+.project:nth-child(2) { --tilt: 1.3deg; }
+.project:nth-child(3) { --tilt: -0.9deg; }
 
-.tile h3 {
-  margin-bottom: 10px;
-  font-size: clamp(1.6rem, 2.6vw, 2rem);
+.project:nth-child(1) .paw-stamp { right: -14px; bottom: -20px; transform: rotate(-24deg); }
+.project:nth-child(2) .paw-stamp { top: -38px; left: -30px; transform: rotate(-38deg); }
+.project:nth-child(3) .paw-stamp { bottom: -26px; left: -20px; transform: rotate(22deg); }
+
+.project h3 {
+  margin-bottom: 14px;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-.tile a {
-  text-decoration: none;
+.project-text p {
+  max-width: 34em;
 }
 
-/* Celá dlaždice funguje jako odkaz na projekt. */
-.tile a::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  content: "";
+.project-text .tech {
+  margin-top: 14px;
+  color: var(--ginger);
+  font-weight: 500;
 }
 
-.tile a:focus-visible {
-  outline: none;
-}
-
-.tile:focus-within:has(a:focus-visible) {
-  outline: 3px solid var(--mist);
-  outline-offset: 4px;
-}
-
-.tech {
+.repo-link {
+  display: inline-block;
   margin-top: 10px;
+  padding-block: 10px;
   font-weight: 600;
-}
-
-.cars-x,
-.cars-back,
-.card-left,
-.card-right {
-  transition: transform 600ms ease-out;
-}
-
-.card-left {
-  transform: rotate(-8deg);
-  transform-origin: 142px 150px;
-}
-
-.card-right {
-  transform: rotate(5deg);
-  transform-origin: 204px 150px;
+  text-decoration-color: var(--ginger);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 /* O mně */
@@ -387,6 +477,8 @@ h1 {
 }
 
 .contact {
+  position: relative;
+  overflow: hidden;
   padding-block: clamp(56px, 8vw, 96px);
   color: var(--mist);
   background: var(--forest);
@@ -459,19 +551,24 @@ h1 {
     font-size: clamp(4rem, 9.4vw, 7.4rem);
   }
 
-  .projects {
+  /* Střídání stran i šířek, aby řádky nebyly jeden jako druhý. */
+  .project {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: center;
+  }
+
+  .project:nth-child(2) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+
+  .project:nth-child(2) .shot {
+    order: 1;
+  }
+
+  .project:nth-child(3) {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  }
-
-  /* Velká dlaždice vlevo, dvě menší nad sebou vpravo. */
-  .tile-city {
-    grid-row: span 2;
-  }
-
-  .tile-city .art {
-    flex: 1;
-    height: 0;
-    min-height: 300px;
+    margin-left: 7%;
   }
 
   .about > .wrap,
@@ -489,10 +586,12 @@ h1 {
     text-underline-offset: 6px;
   }
 
-  .tile:hover a {
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
+  .shot:hover {
+    transform: rotate(0deg);
+  }
+
+  .repo-link:hover {
+    text-decoration-thickness: 4px;
   }
 
   .button:hover:not(:disabled) {
@@ -504,20 +603,8 @@ h1 {
 
 /* Ucho sebou cukne, když dorazí dnešní kočka. */
 @media (prefers-reduced-motion: no-preference) {
-  .tile:hover .cars-x {
-    transform: translateX(34px);
-  }
-
-  .tile:hover .cars-back {
-    transform: translateX(-50px);
-  }
-
-  .tile:hover .card-left {
-    transform: rotate(-15deg);
-  }
-
-  .tile:hover .card-right {
-    transform: rotate(10deg);
+  .cat.is-loaded .whiskers {
+    animation: whisker 900ms ease-in-out 300ms;
   }
 
   .cat.is-loaded .ear-right {
@@ -528,6 +615,17 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@keyframes whisker {
+  25%,
+  75% {
+    transform: rotate(5deg);
+  }
+
+  50% {
+    transform: rotate(-4deg);
   }
 }
 

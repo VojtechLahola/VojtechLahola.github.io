@@ -10,11 +10,18 @@
     <link rel="preconnect" href="https://cdn2.thecatapi.com" />
     <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/rubik-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=5" />
-    <script src="script.js?v=5" defer></script>
-    <script src="cat.js?v=5" defer></script>
+    <link rel="stylesheet" href="style.css?v=8" />
+    <script src="script.js?v=8" defer></script>
+    <script src="cat.js?v=8" defer></script>
   </head>
   <body data-title-cs="Vojtech Lahola / Softwarový inženýr" data-title-en="Vojtech Lahola / Software Engineer">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="paw" viewBox="0 0 64 64">
+        <path d="M32 31c9 0 18 10 18 19 0 7-5 10-10 9-3-.6-5-1.5-8-1.5s-5 .9-8 1.5c-5 1-10-2-10-9 0-9 9-19 18-19Z" />
+        <ellipse cx="10" cy="29" rx="6" ry="8.5" transform="rotate(-24 10 29)" /><ellipse cx="23.5" cy="15" rx="6.5" ry="9.5" transform="rotate(-8 23.5 15)" /><ellipse cx="40.5" cy="15" rx="6.5" ry="9.5" transform="rotate(8 40.5 15)" /><ellipse cx="54" cy="29" rx="6" ry="8.5" transform="rotate(24 54 29)" />
+      </symbol>
+    </svg>
+
     <header class="hero">
       <div class="wrap">
         <nav class="site-nav">
@@ -24,6 +31,7 @@
           <button class="language-toggle" type="button" aria-label="Přepnout do angličtiny">EN</button>
         </nav>
 
+        <svg class="paw paw-h1" aria-hidden="true"><use href="#paw" /></svg><svg class="paw paw-h2" aria-hidden="true"><use href="#paw" /></svg>
         <div class="hero-grid">
           <div class="intro">
             <h1>Vojtěch Lahola</h1>
@@ -43,6 +51,8 @@
             <div class="cat-frame">
               <img class="cat-image" alt="" />
               <p class="cat-message" role="status"></p>
+              <svg class="whiskers whiskers-left" viewBox="0 0 100 120" aria-hidden="true"><path d="M98 42Q52 34 4 10M98 60Q50 60 2 58M98 78Q52 88 6 108" /></svg>
+              <svg class="whiskers whiskers-right" viewBox="0 0 100 120" aria-hidden="true"><path d="M98 42Q52 34 4 10M98 60Q50 60 2 58M98 78Q52 88 6 108" /></svg>
             </div>
             <figcaption class="cat-caption" data-cs="Kočka dne" data-en="Cat of the day">Kočka dne</figcaption>
           </figure>
@@ -51,52 +61,45 @@
     </header>
 
     <main>
+      <div class="paw-anchor"><svg class="paw paw-a1" aria-hidden="true"><use href="#paw" /></svg><svg class="paw paw-a2" aria-hidden="true"><use href="#paw" /></svg><svg class="paw paw-a3" aria-hidden="true"><use href="#paw" /></svg></div>
+
       <section id="projects" class="wrap projects-section">
         <h2 data-cs="Vybrané projekty" data-en="Selected projects">Vybrané projekty</h2>
         <ul class="projects">
-          <li class="tile tile-city">
-            <svg class="art" viewBox="0 0 560 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <g fill="#b9cbb0"><rect x="24" y="-20" width="110" height="100" rx="14" /><rect x="152" y="-20" width="72" height="100" rx="14" /><rect x="24" y="200" width="70" height="120" rx="14" /><rect x="112" y="200" width="112" height="120" rx="14" /><rect x="336" y="-20" width="92" height="100" rx="14" /><rect x="446" y="-20" width="140" height="100" rx="14" /><rect x="336" y="200" width="150" height="120" rx="14" /><rect x="504" y="200" width="90" height="120" rx="14" /></g>
-              <path d="M-10 140H570M280 -10V310" stroke="#1f4434" stroke-width="76" />
-              <path d="M-10 140H232M328 140H570M280 -10V92M280 188V310" stroke="#e3ebdc" stroke-width="4" stroke-dasharray="18 14" />
-              <g class="cars-x"><rect x="60" y="150" width="46" height="22" rx="8" fill="#f3a54e" /><rect x="150" y="150" width="46" height="22" rx="8" fill="#f3f7ef" /></g>
-              <g class="cars-back"><rect x="404" y="108" width="46" height="22" rx="8" fill="#fcd9a8" /><rect x="480" y="108" width="62" height="22" rx="8" fill="#f3a54e" /></g>
-              <rect x="290" y="216" width="22" height="46" rx="8" fill="#f3f7ef" /><rect x="248" y="30" width="22" height="46" rx="8" fill="#fcd9a8" />
-            </svg>
-            <div class="tile-text">
-              <h3><a href="https://github.com/VojtechLahola/Zlin-Smart-City" target="_blank" rel="noreferrer">Zlín Smart City</a></h3>
-              <p data-cs="Simulátor dopravního ruchu ve Zlíně, který modeluje pohyb vozidel a pomáhá vizualizovat dopravní situaci." data-en="A traffic simulator for Zlín that models vehicle movement and helps visualize traffic conditions.">Simulátor dopravního ruchu ve Zlíně, který modeluje pohyb vozidel a pomáhá vizualizovat dopravní situaci.</p>
-              <p class="tech">C#, .NET Core, SQL</p>
+          <li class="project">
+            <svg class="paw paw-p1" aria-hidden="true"><use href="#paw" /></svg><svg class="paw paw-p2" aria-hidden="true"><use href="#paw" /></svg>
+            <a class="shot" href="https://github.com/VojtechLahola/Zlin-Smart-City" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="images/zlin-smart-city.webp" width="1280" height="800" loading="lazy" decoding="async" alt="" /><svg class="paw paw-stamp" aria-hidden="true"><use href="#paw" /></svg></a>
+            <div class="project-text">
+              <h3>Zlín Smart City</h3>
+              <p data-cs="Simulátor dopravy ve Zlíně. Na mapě a v grafech ukazuje zácpy, nehody, autobusy a volná místa na parkovištích, data se mění každých pět sekund." data-en="A traffic simulator for Zlín. Maps and charts show jams, accidents, buses and free parking spaces, with data changing every five seconds.">Simulátor dopravy ve Zlíně. Na mapě a v grafech ukazuje zácpy, nehody, autobusy a volná místa na parkovištích, data se mění každých pět sekund.</p>
+              <p class="tech">C#, .NET, React, TypeScript, Python</p>
+              <a class="repo-link" href="https://github.com/VojtechLahola/Zlin-Smart-City" target="_blank" rel="noreferrer" data-cs="Kód na GitHubu" data-en="Code on GitHub">Kód na GitHubu</a>
             </div>
           </li>
-          <li class="tile tile-order">
-            <svg class="art" viewBox="0 0 400 170" aria-hidden="true">
-              <rect x="50" y="20" width="300" height="136" rx="22" fill="#1f4434" /><rect x="62" y="32" width="276" height="112" rx="14" fill="#2f6049" />
-              <circle cx="150" cy="88" r="46" fill="#f3f7ef" /><circle cx="150" cy="88" r="32" fill="#e3ebdc" />
-              <path d="M124 92a26 26 0 0 1 52 0Z" fill="#f3a54e" /><circle cx="138" cy="100" r="9" fill="#1f4434" /><circle cx="158" cy="101" r="9" fill="#1f4434" />
-              <circle cx="256" cy="66" r="22" fill="#f3f7ef" /><circle cx="256" cy="66" r="15" fill="#f3a54e" />
-              <path d="M226 116h84M226 128h60" stroke="#f3f7ef" stroke-width="6" stroke-linecap="round" /><rect x="292" y="46" width="28" height="40" rx="7" fill="#fcd9a8" />
-            </svg>
-            <div class="tile-text">
-              <h3><a href="https://github.com/VojtechLahola/OrderingSystemMenza" target="_blank" rel="noreferrer" data-cs="Objednávkový systém" data-en="Ordering System">Objednávkový systém</a></h3>
-              <p data-cs="Objednávkový systém vytvořený jako školní projekt s důrazem na přehledné rozhraní a zpracování objednávek." data-en="An ordering system built as a school project, focused on a clear interface and order processing.">Objednávkový systém vytvořený jako školní projekt s důrazem na přehledné rozhraní a zpracování objednávek.</p>
-              <p class="tech">C#, Desktop / Web</p>
+          <li class="project">
+            <svg class="paw paw-p3" aria-hidden="true"><use href="#paw" /></svg><svg class="paw paw-p4" aria-hidden="true"><use href="#paw" /></svg>
+            <a class="shot" href="https://github.com/VojtechLahola/OrderingSystemMenza" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="images/menza.webp" width="1280" height="743" loading="lazy" decoding="async" alt="" /><svg class="paw paw-stamp" aria-hidden="true"><use href="#paw" /></svg></a>
+            <div class="project-text">
+              <h3 data-cs="Objednávkový systém" data-en="Ordering System">Objednávkový systém</h3>
+              <p data-cs="Školní týmový projekt pro menzu. Studenti si objednají oběd a vidí, kolik porcí zbývá, kuchaři mají vlastní přehled objednávek." data-en="A school team project for a canteen. Students order lunch and see how many portions are left, and cooks get their own view of the orders.">Školní týmový projekt pro menzu. Studenti si objednají oběd a vidí, kolik porcí zbývá, kuchaři mají vlastní přehled objednávek.</p>
+              <p class="tech">C#, .NET, Blazor, PostgreSQL</p>
+              <a class="repo-link" href="https://github.com/VojtechLahola/OrderingSystemMenza" target="_blank" rel="noreferrer" data-cs="Kód na GitHubu" data-en="Code on GitHub">Kód na GitHubu</a>
             </div>
           </li>
-          <li class="tile tile-casino">
-            <svg class="art" viewBox="0 0 400 170" aria-hidden="true">
-              <g class="card-left"><rect x="98" y="26" width="88" height="124" rx="12" fill="#f3f7ef" /><path d="M142 64l20 24-20 24-20-24Z" fill="#f3a54e" /></g>
-              <g class="card-right"><rect x="160" y="22" width="88" height="124" rx="12" fill="#fcd9a8" /><path d="M204 58c8 14 26 20 26 34a12 12 0 0 1-21 8c0 7 2 10 6 14h-22c4-4 6-7 6-14a12 12 0 0 1-21-8c0-14 18-20 26-34Z" fill="#142f24" /></g>
-              <g transform="rotate(14 300 108)"><rect x="268" y="76" width="64" height="64" rx="14" fill="#f3a54e" /><g fill="#142f24"><circle cx="284" cy="92" r="6" /><circle cx="316" cy="92" r="6" /><circle cx="300" cy="108" r="6" /><circle cx="284" cy="124" r="6" /><circle cx="316" cy="124" r="6" /></g></g>
-            </svg>
-            <div class="tile-text">
-              <h3><a href="https://github.com/VojtechLahola/Casino-Platform" target="_blank" rel="noreferrer">Casino Platform</a></h3>
-              <p data-cs="Rozpracovaná casino stránka v ASP.NET." data-en="A casino website in ASP.NET, currently a work in progress.">Rozpracovaná casino stránka v ASP.NET.</p>
-              <p class="tech">ASP.NET</p>
+          <li class="project">
+            <svg class="paw paw-p5" aria-hidden="true"><use href="#paw" /></svg><svg class="paw paw-p6" aria-hidden="true"><use href="#paw" /></svg>
+            <a class="shot" href="https://github.com/VojtechLahola/Casino-Platform" target="_blank" rel="noreferrer" tabindex="-1" aria-hidden="true"><img src="images/casino-platform.webp" width="1280" height="650" loading="lazy" decoding="async" alt="" /><svg class="paw paw-stamp" aria-hidden="true"><use href="#paw" /></svg></a>
+            <div class="project-text">
+              <h3>Casino Platform</h3>
+              <p data-cs="Rozpracované webové kasino jen s virtuálními kredity. Hraje se Blackjack, Miny, Kostky, Kolo štěstí a Coin Flip." data-en="A casino website in progress that uses virtual credits only. Games include Blackjack, Mines, Dice, Wheel of Fortune and Coin Flip.">Rozpracované webové kasino jen s virtuálními kredity. Hraje se Blackjack, Miny, Kostky, Kolo štěstí a Coin Flip.</p>
+              <p class="tech">C#, ASP.NET Core MVC, MySQL</p>
+              <a class="repo-link" href="https://github.com/VojtechLahola/Casino-Platform" target="_blank" rel="noreferrer" data-cs="Kód na GitHubu" data-en="Code on GitHub">Kód na GitHubu</a>
             </div>
           </li>
         </ul>
       </section>
+
+      <div class="paw-anchor"><svg class="paw paw-b1" aria-hidden="true"><use href="#paw" /></svg><svg class="paw paw-b2" aria-hidden="true"><use href="#paw" /></svg></div>
 
       <section id="profile" class="about">
         <div class="wrap">
@@ -128,6 +131,7 @@
     </main>
 
     <footer id="contact" class="contact">
+      <svg class="paw paw-c1" aria-hidden="true"><use href="#paw" /></svg><svg class="paw paw-c2" aria-hidden="true"><use href="#paw" /></svg><svg class="paw paw-c3" aria-hidden="true"><use href="#paw" /></svg>
       <div class="wrap contact-grid">
         <div>
           <h2 data-cs="Kontakt" data-en="Contact">Kontakt</h2>
