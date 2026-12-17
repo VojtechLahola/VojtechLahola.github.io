@@ -1,4 +1,3 @@
-const currentYear = document.querySelector("#current-year");
 const languageKey = "vojtech-language";
 const languageButtons = document.querySelectorAll(".language-toggle");
 const contactForm = document.querySelector(".contact-form");
@@ -19,13 +18,8 @@ function applyLanguage(language) {
     const english = language === "en";
     button.textContent = english ? "CS" : "EN";
     button.setAttribute("aria-label", english ? "Switch to Czech" : "Přepnout do angličtiny");
-    button.setAttribute("aria-pressed", String(english));
   });
   document.dispatchEvent(new CustomEvent("languagechange", { detail: language }));
-}
-
-if (currentYear) {
-  currentYear.textContent = new Date().getFullYear();
 }
 
 let savedLanguage = "cs";

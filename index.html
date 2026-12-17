@@ -4,122 +4,155 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Portfolio of Vojtech Lahola, software engineer." />
+    <meta name="theme-color" content="#1f4434" />
     <title>Vojtech Lahola / Softwarový inženýr</title>
+    <link rel="preconnect" href="https://api.thecatapi.com" crossorigin />
     <link rel="preconnect" href="https://cdn2.thecatapi.com" />
-    <link rel="preload" as="style" href="style.css?v=2" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="cat.css?v=2" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript>
-      <link rel="stylesheet" href="style.css?v=2" />
-      <link rel="stylesheet" href="cat.css?v=2" />
-    </noscript>
-    <script src="script.js?v=2" defer></script>
-    <script src="cats.js?v=2" defer></script>
-    <script src="cat.js?v=2" defer></script>
+    <link rel="stylesheet" href="style.css?v=4" />
+    <script src="script.js?v=4" defer></script>
+    <script src="cat.js?v=4" defer></script>
   </head>
   <body data-title-cs="Vojtech Lahola / Softwarový inženýr" data-title-en="Vojtech Lahola / Software Engineer">
-    <div class="dashboard">
-      <aside class="identity-panel">
-        <button class="language-toggle" type="button" aria-label="Přepnout do angličtiny" aria-pressed="false">EN</button>
-        <a class="wordmark" href="#top">Vojtěch Lahola <span>/ <span data-cs="Vývojář" data-en="Developer">Vývojář</span></span></a>
-        <div class="identity-content">
-          <h1>Vojtěch Lahola</h1>
-          <h2 data-cs="Softwarový inženýr" data-en="Software Engineer">Softwarový inženýr</h2>
-          <p class="identity-summary" data-cs="Jsem student softwarového inženýrství se zájmem o vývoj webových a full-stack aplikací. Baví mě hledat praktická řešení a učit se nové technologie." data-en="I am a software engineering student interested in web and full-stack applications. I enjoy finding practical solutions and learning new technologies.">Jsem student softwarového inženýrství se zájmem o vývoj webových a full-stack aplikací. Baví mě hledat praktická řešení a učit se nové technologie.</p>
-          <div class="identity-links">
-            <a href="https://github.com/VojtechLahola" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="https://www.linkedin.com/in/vojt%C4%9Bch-lahola-96957a279/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="site-nav">
+          <a href="#projects" data-cs="Projekty" data-en="Projects">Projekty</a>
+          <a href="#profile" data-cs="O mně" data-en="About me">O mně</a>
+          <a href="#contact" data-cs="Kontakt" data-en="Contact">Kontakt</a>
+          <button class="language-toggle" type="button" aria-label="Přepnout do angličtiny">EN</button>
+        </nav>
+
+        <div class="hero-grid">
+          <div class="intro">
+            <h1>Vojtěch Lahola</h1>
+            <p class="role" data-cs="Softwarový inženýr" data-en="Software Engineer">Softwarový inženýr</p>
+            <p class="summary" data-cs="Jsem student softwarového inženýrství se zájmem o vývoj webových a full-stack aplikací. Baví mě hledat praktická řešení a učit se nové technologie." data-en="I am a software engineering student interested in web and full-stack applications. I enjoy finding practical solutions and learning new technologies.">Jsem student softwarového inženýrství se zájmem o vývoj webových a full-stack aplikací. Baví mě hledat praktická řešení a učit se nové technologie.</p>
+            <p class="profiles">
+              <a class="button" href="https://github.com/VojtechLahola" target="_blank" rel="noreferrer">GitHub</a>
+              <a class="button" href="https://www.linkedin.com/in/vojt%C4%9Bch-lahola-96957a279/" target="_blank" rel="noreferrer">LinkedIn</a>
+            </p>
           </div>
-        </div>
-        <div class="hero-cat">
-          <div class="cat-section-heading">
-            <h2 data-cs="Kočka dne" data-en="Cat of the day">Kočka dne</h2>
-            <a href="cat.html" data-cs="Všechny kočky →" data-en="All cats →">Všechny kočky →</a>
-          </div>
-          <div class="cat-card is-loading">
-            <button class="cat-open" type="button"><img class="cat-image" alt="" /></button>
-            <div class="cat-controls">
-              <button class="cat-previous" type="button">←</button>
-              <p class="cat-date" aria-live="polite"></p>
-              <button class="cat-favourite" type="button">♡</button>
-              <button class="cat-next" type="button">→</button>
+
+          <figure class="cat">
+            <svg class="cat-ears" viewBox="0 0 400 92" aria-hidden="true">
+              <g class="ear"><path class="ear-outer" d="M30 92 L44 14 Q48 0 60 10 L146 92 Z" /><path class="ear-inner" d="M54 92 L62 44 Q64 36 71 42 L118 92 Z" /></g>
+              <g class="ear ear-right"><path class="ear-outer" d="M370 92 L356 14 Q352 0 340 10 L254 92 Z" /><path class="ear-inner" d="M346 92 L338 44 Q336 36 329 42 L282 92 Z" /></g>
+            </svg>
+            <div class="cat-frame">
+              <img class="cat-image" alt="" />
+              <p class="cat-message" role="status"></p>
             </div>
-            <div class="cat-controls"><button class="cat-random" type="button" data-cs="Náhodná kočka" data-en="Random cat">Náhodná kočka</button></div>
-            <p class="cat-error" role="alert"></p>
-          </div>
+            <figcaption class="cat-caption" data-cs="Kočka dne" data-en="Cat of the day">Kočka dne</figcaption>
+          </figure>
         </div>
-      </aside>
+      </div>
+    </header>
 
-      <main id="top" class="dashboard-main">
-        <section id="profile" class="panel profile-panel">
-          <h2 class="panel-title" data-cs="O mně" data-en="About me">O mně</h2>
-          <div class="panel-box profile-box">
-            <p data-cs="Studuji softwarové inženýrství a zaměřuji se na tvorbu spolehlivých webových, desktopových a dalších softwarových řešení." data-en="I study software engineering and focus on building reliable web, desktop, and other software solutions.">Studuji softwarové inženýrství a zaměřuji se na tvorbu spolehlivých webových, desktopových a dalších softwarových řešení.</p>
-            <p data-cs="Nejlépe se učím na praktických projektech, kde mohu propojit programování, práci s databázemi a týmovou spolupráci." data-en="I learn best through practical projects where I can combine programming, databases, and teamwork.">Nejlépe se učím na praktických projektech, kde mohu propojit programování, práci s databázemi a týmovou spolupráci.</p>
+    <main>
+      <section id="projects" class="wrap projects-section">
+        <h2 data-cs="Vybrané projekty" data-en="Selected projects">Vybrané projekty</h2>
+        <ul class="projects">
+          <li class="tile tile-city">
+            <svg class="art" viewBox="0 0 560 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <g fill="#b9cbb0"><rect x="24" y="-20" width="110" height="100" rx="14" /><rect x="152" y="-20" width="72" height="100" rx="14" /><rect x="24" y="200" width="70" height="120" rx="14" /><rect x="112" y="200" width="112" height="120" rx="14" /><rect x="336" y="-20" width="92" height="100" rx="14" /><rect x="446" y="-20" width="140" height="100" rx="14" /><rect x="336" y="200" width="150" height="120" rx="14" /><rect x="504" y="200" width="90" height="120" rx="14" /></g>
+              <path d="M-10 140H570M280 -10V310" stroke="#1f4434" stroke-width="76" />
+              <path d="M-10 140H232M328 140H570M280 -10V92M280 188V310" stroke="#e3ebdc" stroke-width="4" stroke-dasharray="18 14" />
+              <g class="cars-x"><rect x="60" y="150" width="46" height="22" rx="8" fill="#f3a54e" /><rect x="150" y="150" width="46" height="22" rx="8" fill="#f3f7ef" /></g>
+              <g class="cars-back"><rect x="404" y="108" width="46" height="22" rx="8" fill="#fcd9a8" /><rect x="480" y="108" width="62" height="22" rx="8" fill="#f3a54e" /></g>
+              <rect x="290" y="216" width="22" height="46" rx="8" fill="#f3f7ef" /><rect x="248" y="30" width="22" height="46" rx="8" fill="#fcd9a8" />
+            </svg>
+            <div class="tile-text">
+              <h3><a href="https://github.com/VojtechLahola/Zlin-Smart-City" target="_blank" rel="noreferrer">Zlín Smart City</a></h3>
+              <p data-cs="Simulátor dopravního ruchu ve Zlíně, který modeluje pohyb vozidel a pomáhá vizualizovat dopravní situaci." data-en="A traffic simulator for Zlín that models vehicle movement and helps visualize traffic conditions.">Simulátor dopravního ruchu ve Zlíně, který modeluje pohyb vozidel a pomáhá vizualizovat dopravní situaci.</p>
+              <p class="tech">C#, .NET Core, SQL</p>
+            </div>
+          </li>
+          <li class="tile tile-order">
+            <svg class="art" viewBox="0 0 400 170" aria-hidden="true">
+              <rect x="50" y="20" width="300" height="136" rx="22" fill="#1f4434" /><rect x="62" y="32" width="276" height="112" rx="14" fill="#2f6049" />
+              <circle cx="150" cy="88" r="46" fill="#f3f7ef" /><circle cx="150" cy="88" r="32" fill="#e3ebdc" />
+              <path d="M124 92a26 26 0 0 1 52 0Z" fill="#f3a54e" /><circle cx="138" cy="100" r="9" fill="#1f4434" /><circle cx="158" cy="101" r="9" fill="#1f4434" />
+              <circle cx="256" cy="66" r="22" fill="#f3f7ef" /><circle cx="256" cy="66" r="15" fill="#f3a54e" />
+              <path d="M226 116h84M226 128h60" stroke="#f3f7ef" stroke-width="6" stroke-linecap="round" /><rect x="292" y="46" width="28" height="40" rx="7" fill="#fcd9a8" />
+            </svg>
+            <div class="tile-text">
+              <h3><a href="https://github.com/VojtechLahola/OrderingSystemMenza" target="_blank" rel="noreferrer" data-cs="Objednávkový systém" data-en="Ordering System">Objednávkový systém</a></h3>
+              <p data-cs="Objednávkový systém vytvořený jako školní projekt s důrazem na přehledné rozhraní a zpracování objednávek." data-en="An ordering system built as a school project, focused on a clear interface and order processing.">Objednávkový systém vytvořený jako školní projekt s důrazem na přehledné rozhraní a zpracování objednávek.</p>
+              <p class="tech">C#, Desktop / Web</p>
+            </div>
+          </li>
+          <li class="tile tile-casino">
+            <svg class="art" viewBox="0 0 400 170" aria-hidden="true">
+              <g class="card-left"><rect x="98" y="26" width="88" height="124" rx="12" fill="#f3f7ef" /><path d="M142 64l20 24-20 24-20-24Z" fill="#f3a54e" /></g>
+              <g class="card-right"><rect x="160" y="22" width="88" height="124" rx="12" fill="#fcd9a8" /><path d="M204 58c8 14 26 20 26 34a12 12 0 0 1-21 8c0 7 2 10 6 14h-22c4-4 6-7 6-14a12 12 0 0 1-21-8c0-14 18-20 26-34Z" fill="#142f24" /></g>
+              <g transform="rotate(14 300 108)"><rect x="268" y="76" width="64" height="64" rx="14" fill="#f3a54e" /><g fill="#142f24"><circle cx="284" cy="92" r="6" /><circle cx="316" cy="92" r="6" /><circle cx="300" cy="108" r="6" /><circle cx="284" cy="124" r="6" /><circle cx="316" cy="124" r="6" /></g></g>
+            </svg>
+            <div class="tile-text">
+              <h3><a href="https://github.com/VojtechLahola/Casino-Platform" target="_blank" rel="noreferrer">Casino Platform</a></h3>
+              <p data-cs="Rozpracovaná casino stránka v ASP.NET." data-en="A casino website in ASP.NET, currently a work in progress.">Rozpracovaná casino stránka v ASP.NET.</p>
+              <p class="tech">ASP.NET</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="profile" class="about">
+        <div class="wrap">
+          <h2 data-cs="O mně" data-en="About me">O mně</h2>
+          <p class="about-lead" data-cs="Studuji softwarové inženýrství a zaměřuji se na tvorbu spolehlivých webových, desktopových a dalších softwarových řešení." data-en="I study software engineering and focus on building reliable web, desktop, and other software solutions.">Studuji softwarové inženýrství a zaměřuji se na tvorbu spolehlivých webových, desktopových a dalších softwarových řešení.</p>
+          <p data-cs="Nejlépe se učím na praktických projektech, kde mohu propojit programování, práci s databázemi a týmovou spolupráci." data-en="I learn best through practical projects where I can combine programming, databases, and teamwork.">Nejlépe se učím na praktických projektech, kde mohu propojit programování, práci s databázemi a týmovou spolupráci.</p>
+        <dl class="facts">
+          <div>
+            <dt data-cs="Jazyky" data-en="Languages">Jazyky</dt>
+            <dd>C#, C++, PHP, Python, HTML/CSS</dd>
           </div>
-        </section>
-
-        <section class="panel focus-panel">
-          <h2 class="panel-title" data-cs="Co mě baví" data-en="Things I enjoy">Co mě baví</h2>
-          <div class="work-tags"><span data-cs="Vývoj webu" data-en="Web development">Vývoj webu</span><span data-cs="Backend systémy" data-en="Backend systems">Backend systémy</span><span data-cs="Databáze" data-en="Databases">Databáze</span><span data-cs="Desktopové aplikace" data-en="Desktop apps">Desktopové aplikace</span><span data-cs="Programování" data-en="Programming">Programování</span><span data-cs="Řešení problémů" data-en="Problem solving">Řešení problémů</span><span data-cs="Hudba" data-en="Music">Hudba</span><span data-cs="Anime" data-en="Anime">Anime</span><span data-cs="Cvičení" data-en="Working out">Cvičení</span></div>
-        </section>
-
-        <section id="projects" class="panel projects-panel">
-          <h2 class="panel-title" data-cs="Vybrané projekty" data-en="Selected projects">Vybrané projekty</h2>
-          <div class="project-list">
-            <article class="project-row">
-              <div><h3 data-cs="Zlín Smart City" data-en="Zlín Smart City">Zlín Smart City</h3><p data-cs="Simulátor dopravního ruchu ve Zlíně, který modeluje pohyb vozidel a pomáhá vizualizovat dopravní situaci." data-en="A traffic simulator for Zlín that models vehicle movement and helps visualize traffic conditions.">Simulátor dopravního ruchu ve Zlíně, který modeluje pohyb vozidel a pomáhá vizualizovat dopravní situaci.</p></div>
-              <div class="tag-list"><span>C#</span><span>.NET Core</span><span>SQL</span><a href="https://github.com/VojtechLahola/Zlin-Smart-City" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-            </article>
-            <article class="project-row">
-              <div><h3 data-cs="Objednávkový systém" data-en="Ordering System">Objednávkový systém</h3><p data-cs="Objednávkový systém vytvořený jako školní projekt s důrazem na přehledné rozhraní a zpracování objednávek." data-en="An ordering system built as a school project, focused on a clear interface and order processing.">Objednávkový systém vytvořený jako školní projekt s důrazem na přehledné rozhraní a zpracování objednávek.</p></div>
-              <div class="tag-list"><span>C#</span><span>Desktop / Web</span><a href="https://github.com/VojtechLahola/OrderingSystemMenza" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-            </article>
-            <article class="project-row">
-              <div><h3>Casino Platform</h3><p data-cs="Rozpracovaná casino stránka v ASP.NET." data-en="A casino website in ASP.NET, currently a work in progress.">Rozpracovaná casino stránka v ASP.NET.</p></div>
-              <div class="tag-list"><span>ASP.NET</span><span>Work in progress</span><a href="https://github.com/VojtechLahola/Casino-Platform" target="_blank" rel="noreferrer">GitHub ↗</a></div>
-            </article>
+          <div>
+            <dt data-cs="Frameworky a nástroje" data-en="Frameworks and tools">Frameworky a nástroje</dt>
+            <dd>.NET, ASP.NET, Bootstrap, Unity</dd>
           </div>
-        </section>
-
-      </main>
-
-      <aside class="dashboard-side">
-        <section id="stack" class="panel tech-panel">
-          <h2 class="panel-title" data-cs="Technologie" data-en="Tech stack">Technologie</h2>
-          <div class="tech-grid">
-            <div><h3 data-cs="Jazyky" data-en="Languages">Jazyky</h3><p><span>C#</span><span>C++</span><span>PHP</span><span>Python</span><span>HTML/CSS</span></p></div>
-            <div><h3 data-cs="Frameworky a nástroje" data-en="Frameworks and tools">Frameworky a nástroje</h3><p><span>.NET</span><span>ASP.NET</span><span>Bootstrap</span><span>Unity</span></p></div>
-            <div><h3 data-cs="Databáze a nástroje" data-en="Databases and tools">Databáze a nástroje</h3><p><span>MySQL</span><span>SQL</span><span>Git</span><span>Docker</span></p></div>
+          <div>
+            <dt data-cs="Databáze a nástroje" data-en="Databases and tools">Databáze a nástroje</dt>
+            <dd>MySQL, SQL, Git, Docker</dd>
           </div>
-        </section>
+          <div>
+            <dt data-cs="Co mě baví" data-en="Things I enjoy">Co mě baví</dt>
+            <dd data-cs="Vývoj webu, backend, databáze, desktopové aplikace, řešení problémů, hudba, anime a cvičení" data-en="Web development, backend, databases, desktop apps, problem solving, music, anime and working out">Vývoj webu, backend, databáze, desktopové aplikace, řešení problémů, hudba, anime a cvičení</dd>
+          </div>
+        </dl>
+        </div>
+      </section>
+    </main>
 
-        <section id="contact" class="panel contact-panel">
-          <h2 class="panel-title" data-cs="Kontakt" data-en="Contact">Kontakt</h2>
+    <footer id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 data-cs="Kontakt" data-en="Contact">Kontakt</h2>
           <p data-cs="Máte zajímavý projekt nebo nabídku spolupráce? Ozvěte se mi." data-en="Have an interesting project or collaboration offer? Get in touch.">Máte zajímavý projekt nebo nabídku spolupráce? Ozvěte se mi.</p>
-          <form class="contact-form" action="https://formspree.io/f/xkjrjyry" method="POST">
+          <p class="contact-note" data-cs="Zpráva bude odeslána přímo na můj e-mail." data-en="Your message will be sent directly to my email.">Zpráva bude odeslána přímo na můj e-mail.</p>
+        </div>
+        <form class="contact-form" action="https://formspree.io/f/xkjrjyry" method="POST">
+          <div>
             <label for="contact-name" data-cs="Jméno" data-en="Name">Jméno</label>
             <input id="contact-name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div>
             <label for="contact-email" data-cs="Váš e-mail" data-en="Your email">Váš e-mail</label>
             <input id="contact-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="wide">
             <label for="contact-subject" data-cs="Předmět" data-en="Subject">Předmět</label>
             <input id="contact-subject" name="subject" type="text" required />
+          </div>
+          <div class="wide">
             <label for="contact-message" data-cs="Zpráva" data-en="Message">Zpráva</label>
             <textarea id="contact-message" name="message" rows="5" required></textarea>
-            <button class="button button-primary" type="submit" data-cs="Odeslat zprávu ↗" data-en="Send message ↗">Odeslat zprávu ↗</button>
-          </form>
-          <p class="contact-note" data-cs="Zpráva bude odeslána přímo na můj e-mail." data-en="Your message will be sent directly to my email.">Zpráva bude odeslána přímo na můj e-mail.</p>
-          <p class="contact-status" role="status" aria-live="polite" hidden></p>
-        </section>
-      </aside>
-
-      <section class="page-history" aria-labelledby="cat-history-title">
-        <div class="cat-section-heading">
-          <h2 id="cat-history-title" data-cs="Předchozí kočky" data-en="Previous cats">Předchozí kočky</h2>
-          <a href="cat.html" data-cs="Celý archiv →" data-en="Full archive →">Celý archiv →</a>
-        </div>
-        <div class="cat-grid cat-archive" data-days="6"></div>
-      </section>
-    </div>
-    <dialog class="cat-viewer"><img alt="" /><button type="button">×</button></dialog>
+          </div>
+          <div class="wide">
+            <button class="button button-primary" type="submit" data-cs="Odeslat zprávu" data-en="Send message">Odeslat zprávu</button>
+            <p class="contact-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+      </div>
+    </footer>
   </body>
 </html>
