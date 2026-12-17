@@ -9,6 +9,7 @@
   --sand: #e7e2d4;
   --line: rgba(231, 226, 212, 0.18);
   --accent-line: #8d795d;
+  --gutter: clamp(18px, 5vw, 72px);
   --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -72,30 +73,6 @@ body::before {
   }
 }
 
-@keyframes soft-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(123, 138, 98, 0);
-  }
-
-  50% {
-    box-shadow: 0 0 0 5px rgba(123, 138, 98, 0.08);
-  }
-}
-
-@keyframes status-blink {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: scale(0.9);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
 a {
   color: inherit;
   text-decoration: none;
@@ -109,28 +86,27 @@ h3,
 }
 
 .dashboard {
-  display: block;
-  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(1280px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding-bottom: 40px;
 }
 
 .identity-panel {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 390px);
-  grid-template-rows: auto 1fr auto;
-  align-items: center;
-  column-gap: clamp(24px, 4vw, 56px);
+  gap: 32px;
   min-width: 0;
-  min-height: min(100svh, 900px);
-  padding: 38px clamp(24px, 7vw, 96px) 32px;
+  margin-bottom: 40px;
+  padding: 24px 0 40px;
   border-bottom: 1px solid var(--line);
-  background: rgba(12, 15, 13, 0.86);
 }
 
 .language-toggle {
   position: absolute;
-  top: 20px;
-  right: clamp(24px, 7vw, 96px);
+  top: 12px;
+  right: 0;
   z-index: 1;
   min-width: 58px;
   min-height: 44px;
@@ -189,34 +165,15 @@ h3,
 }
 
 .identity-content {
-  grid-column: 1;
-  grid-row: 2;
   width: 100%;
   min-width: 0;
 }
 
-.status-line {
-  color: var(--muted);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.status-line > span:first-child {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: var(--olive);
-  animation: status-blink 2.4s ease-in-out infinite;
-}
-
 .identity-content h1 {
-  margin: 60px 0 0;
+  margin: 0;
   border-left: 2px solid var(--accent-line);
   padding-left: 18px;
-  font-size: clamp(2.6rem, 4vw, 4.1rem);
+  font-size: clamp(2.3rem, 5.6vw, 4.6rem);
   line-height: 0.96;
   letter-spacing: 0.035em;
   text-transform: uppercase;
@@ -225,14 +182,14 @@ h3,
 .identity-content h2 {
   margin: 12px 0 22px 20px;
   color: var(--sand);
-  font-size: clamp(1.7rem, 3vw, 2.8rem);
+  font-size: clamp(1.3rem, 3vw, 2.3rem);
   font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
 }
 
 .identity-summary {
-  max-width: 370px;
+  max-width: 46ch;
   margin: 0 0 30px 20px;
   color: var(--muted);
 }
@@ -263,45 +220,18 @@ h3,
 }
 
 .identity-footer {
-  grid-column: 1;
-  grid-row: 3;
   margin: 0;
   color: var(--muted);
   font-size: 0.75rem;
 }
 
 .hero-cat {
-  grid-column: 2;
-  grid-row: 2;
-  width: min(100%, 560px);
-  max-width: 390px;
+  width: 100%;
+  max-width: 480px;
   min-width: 0;
-  justify-self: end;
 }
 
-.hero-cat-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  min-width: 0;
-  margin-bottom: 12px;
-}
-
-.hero-cat-heading h2 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 1rem;
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
-.hero-cat-heading span {
-  color: var(--muted);
-  font: 0.68rem "Courier New", monospace;
-  text-transform: uppercase;
-}
-
-.hero-cat .cat-card {
+.cat-card {
   width: 100%;
   max-width: none;
   margin: 0;
@@ -317,22 +247,15 @@ h3,
   transform: translateY(-3px);
 }
 
-.hero-cat .cat-image {
-  height: clamp(240px, 28vw, 360px);
-  object-fit: cover;
-}
-
 .dashboard-main,
-.dashboard-side {
-  width: min(1280px, calc(100% - 64px));
+.dashboard-side,
+.page-history {
   min-width: 0;
-  margin: 0 auto;
-  padding: 80px 0 50px;
 }
 
-.dashboard-side {
-  padding-top: 20px;
-  background: transparent;
+.page-history {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 
 .panel {
@@ -528,12 +451,11 @@ h3,
 
 .tech-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 10px;
 }
 
 .tech-grid > div {
-  min-height: 102px;
   padding: 13px;
 }
 
@@ -660,189 +582,60 @@ h3,
   opacity: 0.65;
 }
 
-@media (max-width: 1400px) {
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 3px;
+}
+
+/* Tablet a výš: jméno a kočka vedle sebe. */
+@media (min-width: 720px) {
   .identity-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-    align-items: start;
-    min-height: min(100svh, 900px);
-    padding: 38px clamp(24px, 7vw, 96px) 42px;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 38%);
+    gap: 40px clamp(32px, 6vw, 88px);
+    align-items: center;
   }
 
-  .identity-content {
-    grid-column: 1;
-    grid-row: 2;
-    width: 100%;
-    margin: 110px 0 52px;
-    text-align: center;
-  }
-
-  .identity-content h1 {
-    border-left: 0;
-    padding-left: 0;
-  }
-
-  .identity-content h2 {
-    margin-left: 0;
-  }
-
-  .identity-summary {
-    margin-right: auto;
-    margin-left: auto;
-  }
-
-  .identity-links {
-    justify-content: center;
-    margin-left: 0;
+  .wordmark {
+    grid-column: 1 / -1;
   }
 
   .hero-cat {
-    grid-column: 1;
-    grid-row: 3;
-    width: min(100%, 560px);
-    margin: 0 auto;
-  }
-
-  .hero-cat-heading {
-    justify-content: center;
-    gap: 18px;
-  }
-
-  .identity-footer {
-    grid-column: 1;
-    grid-row: 4;
-    text-align: center;
+    justify-self: end;
   }
 }
 
-@media (max-width: 900px) {
-  .identity-panel {
-    min-height: auto;
-    padding: 38px clamp(24px, 7vw, 64px) 42px;
+/* Notebook a výš: obsah ve dvou sloupcích. */
+@media (min-width: 1000px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    column-gap: 40px;
   }
 
-  .identity-content {
-    width: 100%;
-    margin: 110px 0 52px;
-  }
-
-  .hero-cat {
-    width: min(100%, 560px);
-    margin: 0 auto;
-  }
-
-  .hero-cat .cat-image {
-    height: min(48vw, 360px);
+  .identity-panel,
+  .page-history {
+    grid-column: 1 / -1;
   }
 }
 
-@media (max-width: 1100px) {
-  .identity-panel {
-    min-height: auto;
-    padding: 38px clamp(24px, 6vw, 64px) 42px;
-  }
-
-  .identity-content {
-    width: 100%;
-    margin: 110px 0 52px;
-  }
-
-  .hero-cat {
-    width: min(100%, 560px);
-    margin: 0 auto;
-  }
-}
-
-@media (max-width: 720px) {
-  .identity-panel {
-    min-height: 100svh;
-    padding: 22px 18px 34px;
-  }
-
-  .identity-content {
-    margin: 42px 0 28px;
-  }
-
-  .identity-content h1 {
-    margin-top: 28px;
-    font-size: clamp(2.35rem, 11vw, 3.8rem);
-  }
-
-  .identity-content h2 {
-    font-size: clamp(1.35rem, 7vw, 2.1rem);
-    margin-bottom: 18px;
-  }
-
-  .identity-summary {
-    max-width: 330px;
-    font-size: 0.92rem;
-    margin-bottom: 24px;
-  }
-
-  .hero-cat {
-    width: 100%;
-  }
-
-  .hero-cat .cat-image {
-    height: min(56vw, 280px);
-  }
-
-  .dashboard-main,
-  .dashboard-side {
-    width: min(100% - 36px, 1280px);
-    padding: 58px 0 38px;
-  }
-
-  .dashboard-side {
-    padding-top: 5px;
-  }
-
-  .contact-form {
-    width: 100%;
-  }
-
+/* Úzký sloupec s projekty: štítky pod text. */
+@media (max-width: 719px), (min-width: 1000px) and (max-width: 1279px) {
   .project-row {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
 
   .project-row .tag-list {
     justify-content: flex-start;
-    margin-top: 16px;
-  }
-
-  .side-projects,
-  .tech-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .side-project {
-    min-height: auto;
-  }
-
-  .tech-grid > div {
-    min-height: auto;
-  }
-
-  .identity-footer {
-    display: none;
   }
 }
 
-@media (min-width: 1800px) {
-  .identity-panel {
-    width: min(100%, 1680px);
-    margin: 0 auto;
-    border-right: 1px solid var(--line);
-    border-left: 1px solid var(--line);
-  }
-
-  .dashboard-main,
-  .dashboard-side {
-    width: min(1440px, calc(100% - 120px));
+/* Na dotykových zařízeních by efekt po klepnutí zůstal viset. */
+@media (hover: none) {
+  .cat-card:hover,
+  .project-row:hover,
+  .tech-grid > div:hover {
+    transform: none;
   }
 }
 

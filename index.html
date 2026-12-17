@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Portfolio of Vojtech Lahola, software engineer." />
     <title>Vojtech Lahola / Softwarový inženýr</title>
-    <link rel="preconnect" href="https://api.thecatapi.com" />
-    <link rel="preload" as="style" href="style.css?v=contact-form-responsive" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="cat.css?v=cat-history-row" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preconnect" href="https://cdn2.thecatapi.com" />
+    <link rel="preload" as="style" href="style.css?v=2" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="cat.css?v=2" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript>
-      <link rel="stylesheet" href="style.css?v=contact-form-responsive" />
-      <link rel="stylesheet" href="cat.css?v=cat-history-row" />
+      <link rel="stylesheet" href="style.css?v=2" />
+      <link rel="stylesheet" href="cat.css?v=2" />
     </noscript>
-    <script src="script.js" defer></script>
-    <script src="cat.js" defer></script>
+    <script src="script.js?v=2" defer></script>
+    <script src="cats.js?v=2" defer></script>
+    <script src="cat.js?v=2" defer></script>
   </head>
   <body data-title-cs="Vojtech Lahola / Softwarový inženýr" data-title-en="Vojtech Lahola / Software Engineer">
     <div class="dashboard">
@@ -21,7 +22,6 @@
         <button class="language-toggle" type="button" aria-label="Přepnout do angličtiny" aria-pressed="false">EN</button>
         <a class="wordmark" href="#top">Vojtěch Lahola <span>/ <span data-cs="Vývojář" data-en="Developer">Vývojář</span></span></a>
         <div class="identity-content">
-          <p class="status-line"><span></span> <span data-cs="Otevřený pracovním příležitostem" data-en="Available for opportunities">Otevřený pracovním příležitostem</span></p>
           <h1>Vojtěch Lahola</h1>
           <h2 data-cs="Softwarový inženýr" data-en="Software Engineer">Softwarový inženýr</h2>
           <p class="identity-summary" data-cs="Jsem student softwarového inženýrství se zájmem o vývoj webových a full-stack aplikací. Baví mě hledat praktická řešení a učit se nové technologie." data-en="I am a software engineering student interested in web and full-stack applications. I enjoy finding practical solutions and learning new technologies.">Jsem student softwarového inženýrství se zájmem o vývoj webových a full-stack aplikací. Baví mě hledat praktická řešení a učit se nové technologie.</p>
@@ -31,16 +31,20 @@
           </div>
         </div>
         <div class="hero-cat">
-          <div class="hero-cat-heading">
+          <div class="cat-section-heading">
             <h2 data-cs="Kočka dne" data-en="Cat of the day">Kočka dne</h2>
-            <span data-cs="API / denně" data-en="API / daily">API / denně</span>
+            <a href="cat.html" data-cs="Všechny kočky →" data-en="All cats →">Všechny kočky →</a>
           </div>
-          <div class="cat-card" aria-live="polite">
-            <div class="cat-loading"><span class="loading-dot"></span><p data-cs="Hledám dnešní kočku..." data-en="Finding today’s cat...">Hledám dnešní kočku...</p></div>
-            <img class="cat-image" width="560" height="360" decoding="async" alt="" />
-            <div class="cat-details"><p class="cat-date"></p><a class="text-link cat-source" href="#" target="_blank" rel="noreferrer" data-cs="Originál ↗" data-en="Original ↗">Originál ↗</a></div>
+          <div class="cat-card is-loading">
+            <button class="cat-open" type="button"><img class="cat-image" alt="" /></button>
+            <div class="cat-controls">
+              <button class="cat-previous" type="button">←</button>
+              <p class="cat-date" aria-live="polite"></p>
+              <button class="cat-favourite" type="button">♡</button>
+              <button class="cat-next" type="button">→</button>
+            </div>
+            <div class="cat-controls"><button class="cat-random" type="button" data-cs="Náhodná kočka" data-en="Random cat">Náhodná kočka</button></div>
             <p class="cat-error" role="alert"></p>
-            <button class="button button-primary retry-button" type="button" data-cs="Zkusit znovu ↻" data-en="Try again ↻">Zkusit znovu ↻</button>
           </div>
         </div>
       </aside>
@@ -89,12 +93,6 @@
           </div>
         </section>
 
-        <section class="cat-history page-history" aria-labelledby="cat-history-title">
-          <div class="cat-history-heading"><h2 id="cat-history-title" data-cs="Předchozí kočky" data-en="Previous cats">Předchozí kočky</h2><span data-cs="Silly archiv / uloženo v prohlížeči" data-en="Silly archive / saved in this browser">Silly archiv / uloženo v prohlížeči</span></div>
-          <div class="cat-history-list"></div>
-          <p class="cat-history-empty" data-cs="Předchozí kočky se zde objeví zítra." data-en="Your previous cats will appear here tomorrow.">Předchozí kočky se zde objeví zítra.</p>
-        </section>
-
         <section id="contact" class="panel contact-panel">
           <h2 class="panel-title" data-cs="Kontakt" data-en="Contact">Kontakt</h2>
           <p data-cs="Máte zajímavý projekt nebo nabídku spolupráce? Ozvěte se mi." data-en="Have an interesting project or collaboration offer? Get in touch.">Máte zajímavý projekt nebo nabídku spolupráce? Ozvěte se mi.</p>
@@ -113,6 +111,15 @@
           <p class="contact-status" role="status" aria-live="polite" hidden></p>
         </section>
       </aside>
+
+      <section class="page-history" aria-labelledby="cat-history-title">
+        <div class="cat-section-heading">
+          <h2 id="cat-history-title" data-cs="Předchozí kočky" data-en="Previous cats">Předchozí kočky</h2>
+          <a href="cat.html" data-cs="Celý archiv →" data-en="Full archive →">Celý archiv →</a>
+        </div>
+        <div class="cat-grid cat-archive" data-days="6"></div>
+      </section>
     </div>
+    <dialog class="cat-viewer"><img alt="" /><button type="button">×</button></dialog>
   </body>
 </html>

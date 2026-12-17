@@ -10,5 +10,6 @@ Open `index.html` directly in a browser, or serve the folder with any static web
 python -m http.server
 ```
 
-The main page is in `index.html`, with styles in `style.css` and the small mobile-navigation
-and footer-year behavior in `script.js`.
+- `index.html`, `style.css`, `script.js`: main page, styles and the CS/EN language switch
+- `cat.html`, `cat.css`, `cat.js`: cat of the day, archive and favourites
+- `cats.js`: the list of cat IDs; the date picks one, so every visitor sees the same cat

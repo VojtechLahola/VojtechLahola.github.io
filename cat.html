@@ -5,62 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A new cat photo from The Cat API every day." />
     <title>Kočka dne — Vojtech Lahola</title>
-    <link rel="preconnect" href="https://api.thecatapi.com" />
-    <link rel="preload" as="style" href="style.css?v=contact-form-responsive" onload="this.onload=null;this.rel='stylesheet'" />
-    <link rel="preload" as="style" href="cat.css?v=cat-history-row" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preconnect" href="https://cdn2.thecatapi.com" />
+    <link rel="preload" as="style" href="style.css?v=2" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" as="style" href="cat.css?v=2" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript>
-      <link rel="stylesheet" href="style.css?v=contact-form-responsive" />
-      <link rel="stylesheet" href="cat.css?v=cat-history-row" />
+      <link rel="stylesheet" href="style.css?v=2" />
+      <link rel="stylesheet" href="cat.css?v=2" />
     </noscript>
-    <script src="script.js" defer></script>
-    <script src="cat.js" defer></script>
+    <script src="script.js?v=2" defer></script>
+    <script src="cats.js?v=2" defer></script>
+    <script src="cat.js?v=2" defer></script>
   </head>
   <body data-title-cs="Kočka dne — Vojtech Lahola" data-title-en="Cat of the day — Vojtech Lahola">
-    <header class="site-header">
-      <button class="language-toggle" type="button" aria-label="Přepnout do angličtiny" aria-pressed="false">EN</button>
-      <a class="brand" href="index.html" aria-label="Vojtech Lahola home">VL<span>.</span></a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Toggle navigation</span>
-        <span></span><span></span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href="index.html#projects" data-cs="Projekty" data-en="Projects">Projekty</a>
-        <a href="cat.html" aria-current="page" data-cs="Kočka dne" data-en="Cat of the day">Kočka dne</a>
-        <a href="index.html#profile" data-cs="O mně" data-en="About me">O mně</a>
-        <a href="index.html#contact" data-cs="Kontakt" data-en="Contact">Kontakt</a>
-      </nav>
-    </header>
+    <main class="cat-page">
+      <header class="cat-page-header">
+        <a class="wordmark" href="index.html">← Vojtěch Lahola</a>
+        <button class="language-toggle" type="button" aria-label="Přepnout do angličtiny" aria-pressed="false">EN</button>
+      </header>
 
-    <main class="cat-page section-shell">
-      <section class="cat-intro">
-        <p class="eyebrow" data-cs="Denní API experiment" data-en="Daily API experiment">Denní API experiment</p>
-        <h1 data-cs="Kočka <em>dne.</em>" data-en="Cat of the <em>day.</em>">Kočka <em>dne.</em></h1>
-        <p data-cs="Každý den jedna nová kočka. Přijďte se zítra podívat na další." data-en="One new cat, selected for you each day. Come back tomorrow for another one.">Každý den jedna nová kočka. Přijďte se zítra podívat na další.</p>
-      </section>
-
-      <section class="cat-card" aria-live="polite">
-        <div class="cat-loading">
-          <span class="loading-dot"></span>
-          <p data-cs="Hledám dnešní kočku..." data-en="Finding today’s cat...">Hledám dnešní kočku...</p>
+      <h1 data-cs="Kočka dne" data-en="Cat of the day">Kočka dne</h1>
+      <p class="cat-page-intro" data-cs="Každý den jedna nová kočka, pro všechny stejná." data-en="One new cat every day, the same for everyone.">Každý den jedna nová kočka, pro všechny stejná.</p>
+      <div class="cat-card is-loading">
+        <button class="cat-open" type="button"><img class="cat-image" alt="" /></button>
+        <div class="cat-controls">
+          <button class="cat-previous" type="button">←</button>
+          <p class="cat-date" aria-live="polite"></p>
+          <button class="cat-favourite" type="button">♡</button>
+          <button class="cat-next" type="button">→</button>
         </div>
-        <img class="cat-image" width="850" height="360" decoding="async" alt="" />
-        <div class="cat-details">
-          <p class="cat-date"></p>
-          <a class="text-link cat-source" href="#" target="_blank" rel="noreferrer" data-cs="Zobrazit originál <span>↗</span>" data-en="View original <span>↗</span>">Zobrazit originál <span>↗</span></a>
-        </div>
+        <div class="cat-controls"><button class="cat-random" type="button" data-cs="Náhodná kočka" data-en="Random cat">Náhodná kočka</button></div>
         <p class="cat-error" role="alert"></p>
-        <button class="button button-primary retry-button" type="button" data-cs="Zkusit znovu <span>↻</span>" data-en="Try again <span>↻</span>">Zkusit znovu <span>↻</span></button>
+      </div>
+
+      <section class="cat-favourites" hidden>
+        <div class="cat-section-heading"><h2 data-cs="Vaše oblíbené" data-en="Your favourites">Vaše oblíbené</h2></div>
+        <div class="cat-grid cat-favourites-list"></div>
       </section>
-      <section class="cat-history" aria-labelledby="cat-history-title">
-        <div class="cat-history-heading"><h2 id="cat-history-title" data-cs="Předchozí kočky" data-en="Previous cats">Předchozí kočky</h2><span data-cs="Uloženo v prohlížeči" data-en="Saved in this browser">Uloženo v prohlížeči</span></div>
-        <div class="cat-history-list"></div>
-        <p class="cat-history-empty" data-cs="Předchozí kočky se zde objeví zítra." data-en="Your previous cats will appear here tomorrow.">Předchozí kočky se zde objeví zítra.</p>
+
+      <section>
+        <div class="cat-section-heading"><h2 data-cs="Předchozí kočky" data-en="Previous cats">Předchozí kočky</h2></div>
+        <div class="cat-grid cat-archive" data-days="30"></div>
       </section>
     </main>
-
-    <footer class="site-footer section-shell">
-      <p>© <span id="current-year"></span> Vojtech Lahola</p>
-      <a href="index.html" data-cs="Zpět na portfolio ↗" data-en="Back to portfolio ↗">Zpět na portfolio ↗</a>
-    </footer>
+    <dialog class="cat-viewer"><img alt="" /><button type="button">×</button></dialog>
   </body>
 </html>

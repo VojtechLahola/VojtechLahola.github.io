@@ -1,297 +1,211 @@
-const catApiUrl = "https://api.thecatapi.com/v1/images/search?size=med";
-const catStorageKey = "vojtech-cat-of-the-day";
-const catHistoryKey = "vojtech-cat-history";
-const maxHistoryItems = 5;
-const today = new Date();
-const dateKey = [
-  today.getFullYear(),
-  String(today.getMonth() + 1).padStart(2, "0"),
-  String(today.getDate()).padStart(2, "0"),
-].join("-");
+const catApiUrl = "https://api.thecatapi.com/v1/images/search?mime_types=jpg,png";
+const favouritesKey = "vojtech-favourite-cats";
+const dayLength = 24 * 60 * 60 * 1000;
 
-const loading = document.querySelector(".cat-loading");
-const image = document.querySelector(".cat-image");
-const details = document.querySelector(".cat-details");
-const dateLabel = document.querySelector(".cat-date");
-const sourceLink = document.querySelector(".cat-source");
-const errorMessage = document.querySelector(".cat-error");
-const retryButton = document.querySelector(".retry-button");
-const catCurrentYear = document.querySelector("#current-year");
-const historyList = document.querySelector(".cat-history-list");
-const historyEmpty = document.querySelector(".cat-history-empty");
-
-function currentLanguage() {
-  return document.documentElement.lang === "en" ? "en" : "cs";
-}
+const card = document.querySelector(".cat-card");
+const image = card.querySelector(".cat-image");
+const openButton = card.querySelector(".cat-open");
+const caption = card.querySelector(".cat-date");
+const statusMessage = card.querySelector(".cat-error");
+const previousButton = card.querySelector(".cat-previous");
+const nextButton = card.querySelector(".cat-next");
+const favouriteButton = card.querySelector(".cat-favourite");
+const randomButton = card.querySelector(".cat-random");
+const archiveList = document.querySelector(".cat-archive");
+const favouritesSection = document.querySelector(".cat-favourites");
+const favouritesList = document.querySelector(".cat-favourites-list");
+const viewer = document.querySelector(".cat-viewer");
+const viewerImage = viewer.querySelector("img");
 
 function translatedText(czech, english) {
-  return currentLanguage() === "en" ? english : czech;
+  return document.documentElement.lang === "en" ? english : czech;
 }
 
-if (catCurrentYear) {
-  catCurrentYear.textContent = new Date().getFullYear();
+// Číslo dne podle místního kalendáře, takže se kočka mění o půlnoci.
+function currentDay() {
+  const now = new Date();
+  return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / dayLength;
 }
 
-function showError() {
-  loading.style.display = "none";
-  errorMessage.textContent = translatedText(
-    "Služba s kočkami je momentálně nedostupná. Zkuste to prosím znovu.",
-    "The cat service is unavailable right now. Please try again.",
-  );
-  errorMessage.classList.add("is-visible");
-  retryButton.classList.add("is-visible");
+function catForDay(day) {
+  const id = catIds[day % catIds.length];
+  return { day, url: `https://cdn2.thecatapi.com/images/${id}.jpg` };
 }
 
-function displayCat(cat) {
-  loading.style.display = "none";
-  image.src = cat.url;
-  image.alt = "Cat of the day";
-  image.classList.add("is-visible");
-  dateLabel.textContent = `${translatedText("Kočka dne", "Cat of the day")} · ${cat.date}`;
-  sourceLink.href = cat.url;
-  details.classList.add("is-visible");
-  errorMessage.classList.remove("is-visible");
-  retryButton.classList.remove("is-visible");
+function formatDay(day, options) {
+  return new Intl.DateTimeFormat(translatedText("cs-CZ", "en-GB"), { ...options, timeZone: "UTC" })
+    .format(new Date(day * dayLength));
 }
 
-function readHistory() {
+function catLabel(cat) {
+  if (cat.day === undefined) {
+    return translatedText("Náhodná kočka", "Random cat");
+  }
+  if (cat.day === today) {
+    return translatedText("Dnešní kočka", "Today’s cat");
+  }
+  if (cat.day === today - 1) {
+    return translatedText("Včerejší kočka", "Yesterday’s cat");
+  }
+  return formatDay(cat.day, { day: "numeric", month: "long", year: "numeric" });
+}
+
+function readFavourites() {
   try {
-    const history = JSON.parse(localStorage.getItem(catHistoryKey));
-    if (!Array.isArray(history)) {
-      return [];
-    }
-
-    const validHistory = history
-      .filter((cat) => cat && typeof cat.date === "string" && typeof cat.url === "string")
-      .filter((cat) => !cat.date.startsWith("Test cat") && !cat.date.startsWith("Testovací kočka"))
-      .filter((cat, index, items) => items.findIndex((item) => item.url === cat.url) === index)
-      .slice(0, maxHistoryItems);
-
-    if (validHistory.length !== history.length) {
-      saveHistory(validHistory);
-    }
-
-    return validHistory;
+    const saved = JSON.parse(localStorage.getItem(favouritesKey));
+    return Array.isArray(saved)
+      ? saved.filter((url) => typeof url === "string" && url.startsWith("https://"))
+      : [];
   } catch (error) {
-    console.error("Unable to read the cat history:", error);
+    console.error("Unable to read favourite cats:", error);
     return [];
   }
 }
 
-function saveHistory(history) {
-  try {
-    const uniqueHistory = history
-      .filter((cat) => cat && typeof cat.date === "string" && typeof cat.url === "string")
-      .filter((cat, index, items) => items.findIndex((item) => item.date === cat.date) === index)
-      .filter((cat, index, items) => items.findIndex((item) => item.url === cat.url) === index)
-      .sort((first, second) => second.date.localeCompare(first.date));
-    localStorage.setItem(catHistoryKey, JSON.stringify(uniqueHistory.slice(0, maxHistoryItems)));
-  } catch (error) {
-    console.error("Unable to save the cat history:", error);
+let today = currentDay();
+let shownCat = catForDay(today);
+let favourites = readFavourites();
+
+function updateControls() {
+  const isFavourite = favourites.includes(shownCat.url);
+  caption.textContent = catLabel(shownCat);
+  image.alt = catLabel(shownCat);
+  previousButton.setAttribute("aria-label", translatedText("Předchozí den", "Previous day"));
+  nextButton.setAttribute("aria-label", translatedText("Další den", "Next day"));
+  nextButton.disabled = shownCat.day === today;
+  openButton.setAttribute("aria-label", translatedText("Zvětšit kočku", "Enlarge cat"));
+  favouriteButton.textContent = isFavourite ? "♥" : "♡";
+  favouriteButton.setAttribute("aria-pressed", String(isFavourite));
+  favouriteButton.setAttribute("aria-label", translatedText("Oblíbená kočka", "Favourite cat"));
+  viewer.querySelector("button").setAttribute("aria-label", translatedText("Zavřít", "Close"));
+}
+
+function showCat(cat) {
+  shownCat = cat;
+  statusMessage.textContent = "";
+  if (image.src !== cat.url) {
+    card.classList.add("is-loading");
+    image.src = cat.url;
   }
+  updateControls();
 }
 
-function archiveCat(cat) {
-  const history = [cat, ...readHistory().filter((savedCat) => savedCat.date !== cat.date)];
-  saveHistory(history);
+function openViewer(cat) {
+  viewerImage.src = cat.url;
+  viewerImage.alt = catLabel(cat);
+  viewer.showModal();
 }
 
-function renderHistory() {
-  if (!historyList || !historyEmpty) {
+function createThumbnail(cat, label) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "cat-thumbnail";
+
+  const picture = document.createElement("img");
+  picture.src = cat.url;
+  picture.alt = label ? "" : translatedText("Oblíbená kočka", "Favourite cat");
+  picture.loading = "lazy";
+  picture.decoding = "async";
+  picture.addEventListener("error", () => button.remove());
+  button.append(picture);
+
+  if (label) {
+    const text = document.createElement("span");
+    text.textContent = label;
+    button.append(text);
+  }
+  button.addEventListener("click", () => openViewer(cat));
+  return button;
+}
+
+function renderArchive() {
+  const count = Math.min(Number(archiveList.dataset.days), catIds.length - 1);
+  const thumbnails = Array.from({ length: count }, (_, index) => {
+    const cat = catForDay(today - index - 1);
+    return createThumbnail(cat, formatDay(cat.day, { day: "numeric", month: "short" }));
+  });
+  archiveList.replaceChildren(...thumbnails);
+}
+
+function renderFavourites() {
+  if (!favouritesSection) {
     return;
   }
-
-  const history = readHistory();
-  historyList.replaceChildren();
-  historyEmpty.hidden = history.length > 0;
-
-  history.forEach((cat) => {
-    const item = document.createElement("article");
-    item.className = "cat-history-item";
-
-    const thumbnail = document.createElement("img");
-    thumbnail.src = cat.url;
-    thumbnail.alt = `Cat of the day from ${cat.date}`;
-    thumbnail.loading = "lazy";
-
-    const date = document.createElement("p");
-    date.textContent = cat.date;
-
-    const viewLink = document.createElement("a");
-    viewLink.className = "text-link";
-    viewLink.href = cat.url;
-    viewLink.target = "_blank";
-    viewLink.rel = "noreferrer";
-    viewLink.textContent = translatedText("Zobrazit ↗", "View ↗");
-
-    const actions = document.createElement("div");
-    actions.className = "cat-history-actions";
-    actions.append(viewLink);
-    item.append(thumbnail, date, actions);
-    historyList.append(item);
-  });
+  favouritesSection.hidden = favourites.length === 0;
+  favouritesList.replaceChildren(...favourites.map((url) => createThumbnail({ url })));
 }
 
-document.addEventListener("languagechange", () => {
+async function showRandomCat() {
+  randomButton.disabled = true;
+  let url;
   try {
-    const savedCat = JSON.parse(localStorage.getItem(catStorageKey));
-    if (savedCat && typeof savedCat.url === "string") {
-      displayCat(savedCat);
-    }
-  } catch (error) {
-    console.error("Unable to refresh the cat language:", error);
-  }
-  renderHistory();
-});
-
-async function fetchCats(limit = 1, updateDisplay = true) {
-  if (updateDisplay) {
-    loading.style.display = "flex";
-    image.classList.remove("is-visible");
-    details.classList.remove("is-visible");
-    errorMessage.classList.remove("is-visible");
-    retryButton.classList.remove("is-visible");
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
-
-  try {
-    const response = await fetch(`${catApiUrl}&limit=${limit}`, { signal: controller.signal });
+    const response = await fetch(catApiUrl, { signal: AbortSignal.timeout(6000) });
     if (!response.ok) {
       throw new Error(`Cat API request failed with status ${response.status}`);
     }
-
-    const cats = await response.json();
-    const uniqueCats = Array.isArray(cats)
-      ? cats.filter((cat, index, items) =>
-        cat &&
-        typeof cat.url === "string" &&
-        items.findIndex((item) => item && item.url === cat.url) === index,
-      )
-      : [];
-    if (uniqueCats.length < limit) {
-      throw new Error("Cat API returned an invalid image");
-    }
-
-    return uniqueCats.slice(0, limit);
+    url = (await response.json())[0].url;
   } catch (error) {
-    console.error("Unable to load cat of the day:", error);
-    if (updateDisplay) {
-      showError();
-    }
-    return [];
-  } finally {
-    clearTimeout(timeout);
+    // Když API neodpovídá, vybere se kočka z vlastního seznamu.
+    console.error("Unable to load a random cat:", error);
+    url = catForDay(Math.floor(Math.random() * catIds.length)).url;
   }
+  showCat({ url });
+  randomButton.disabled = false;
 }
 
-async function fetchCat() {
-  const [cat] = await fetchCats();
-  if (!cat) {
-    return;
-  }
+image.addEventListener("load", () => card.classList.remove("is-loading"));
+image.addEventListener("error", () => {
+  card.classList.remove("is-loading");
+  statusMessage.textContent = translatedText(
+    "Tahle kočka se někam zatoulala. Zkuste jinou.",
+    "This cat has wandered off. Try another one.",
+  );
+});
 
-  const savedCat = { date: dateKey, url: cat.url };
+previousButton.addEventListener("click", () => {
+  // Z náhodné kočky se šipkou vrátíte k dnešní.
+  showCat(catForDay(shownCat.day === undefined ? today : shownCat.day - 1));
+});
+nextButton.addEventListener("click", () => {
+  showCat(catForDay(shownCat.day === undefined ? today : Math.min(shownCat.day + 1, today)));
+});
+randomButton.addEventListener("click", showRandomCat);
+openButton.addEventListener("click", () => openViewer(shownCat));
+
+favouriteButton.addEventListener("click", () => {
+  favourites = favourites.includes(shownCat.url)
+    ? favourites.filter((url) => url !== shownCat.url)
+    : [shownCat.url, ...favourites];
   try {
-    localStorage.setItem(catStorageKey, JSON.stringify(savedCat));
+    localStorage.setItem(favouritesKey, JSON.stringify(favourites));
   } catch (error) {
-    console.error("Unable to save the cat of the day:", error);
+    console.error("Unable to save favourite cats:", error);
   }
-  displayCat(savedCat);
-  renderHistory();
-}
+  updateControls();
+  renderFavourites();
+});
 
-async function seedCatHistory() {
-  const cats = await fetchCats(maxHistoryItems);
-  if (cats.length < maxHistoryItems) {
-    return;
+viewer.addEventListener("click", (event) => {
+  if (event.target !== viewerImage) {
+    viewer.close();
   }
+});
 
-  const seededCats = cats.map((cat, index) => {
-    const date = new Date();
-    date.setDate(date.getDate() - index);
-    return {
-      date: [
-        date.getFullYear(),
-        String(date.getMonth() + 1).padStart(2, "0"),
-        String(date.getDate()).padStart(2, "0"),
-      ].join("-"),
-      url: cat.url,
-    };
-  });
-  const [todayCat, ...previousCats] = seededCats;
+document.addEventListener("languagechange", () => {
+  updateControls();
+  renderArchive();
+  renderFavourites();
+});
 
-  try {
-    localStorage.setItem(catStorageKey, JSON.stringify(todayCat));
-  } catch (error) {
-    console.error("Unable to save the cat of the day:", error);
+// Stránka otevřená přes půlnoc dostane po návratu novou kočku.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && currentDay() !== today) {
+    today = currentDay();
+    showCat(catForDay(today));
+    renderArchive();
   }
-  saveHistory(previousCats);
-  displayCat(todayCat);
-  renderHistory();
-}
+});
 
-async function seedPreviousCats() {
-  let currentUrl = "";
-  try {
-    const savedCat = JSON.parse(localStorage.getItem(catStorageKey));
-    currentUrl = savedCat && typeof savedCat.url === "string" ? savedCat.url : "";
-  } catch (error) {
-    console.error("Unable to read the current cat while seeding history:", error);
-  }
-
-  const existingHistory = readHistory().filter((cat) => cat.url !== currentUrl);
-  const needed = maxHistoryItems - 1 - existingHistory.length;
-  if (needed <= 0) {
-    return;
-  }
-
-  const cats = await fetchCats(needed, false);
-  if (cats.length < needed) {
-    return;
-  }
-
-  const previousCats = cats.map((cat, index) => {
-    const date = new Date();
-    date.setDate(date.getDate() - index - 1);
-    return {
-      date: [
-        date.getFullYear(),
-        String(date.getMonth() + 1).padStart(2, "0"),
-        String(date.getDate()).padStart(2, "0"),
-      ].join("-"),
-      url: cat.url,
-    };
-  });
-  saveHistory([...existingHistory, ...previousCats]);
-  renderHistory();
-}
-
-async function loadCatOfTheDay() {
-  let savedCat = null;
-
-  try {
-    savedCat = JSON.parse(localStorage.getItem(catStorageKey));
-  } catch (error) {
-    console.error("Unable to read the saved cat of the day:", error);
-  }
-
-  if (savedCat && savedCat.date === dateKey && typeof savedCat.url === "string") {
-    displayCat(savedCat);
-    await seedPreviousCats();
-    return;
-  }
-
-  if (savedCat && typeof savedCat.date === "string" && typeof savedCat.url === "string") {
-    archiveCat(savedCat);
-    await fetchCat();
-    return;
-  }
-
-  await seedCatHistory();
-}
-
-retryButton.addEventListener("click", fetchCat);
-renderHistory();
-loadCatOfTheDay();
+showCat(shownCat);
+renderArchive();
+renderFavourites();
