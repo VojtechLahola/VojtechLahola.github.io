@@ -274,6 +274,10 @@ const commands = {
       printLine([...group.children].map((item) => item.dataset.tech || item.textContent).join(", "));
     }),
   },
+  cv: {
+    about: ["stáhne životopis", "downloads my CV"],
+    run: () => document.querySelector(".intro-links a[download]").click(),
+  },
   cat: { about: ["náhodná kočka", "random cat"], run: printCat },
   joke: { about: ["vtip o programování", "programming joke"], run: printJoke },
   guess: { about: ["hádání čísla", "guess the number"], run: startGuessing },

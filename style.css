@@ -154,8 +154,7 @@ button:focus-visible {
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.intro-links a:first-child,
-.contact a {
+.intro-links a:first-child {
   border-color: var(--accent-solid);
   background: var(--accent-solid);
 }
@@ -394,7 +393,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: 580px;
+  height: 610px;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
@@ -480,20 +479,81 @@ button:focus-visible {
 }
 
 /* Kontakt */
-.contact h2 {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
+.contact {
+  display: grid;
+  gap: 32px;
+  padding: clamp(48px, 6vw, 72px) var(--gutter);
+  border-bottom: 1px solid var(--line);
 }
 
-.contact {
+.contact h2 {
+  margin: 0 0 24px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.contact-links {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-  padding: 36px var(--gutter);
-  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.contact-form > div {
+  min-width: 0;
+}
+
+.contact-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--panel);
+  font: inherit;
+  resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.contact-form button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--accent-solid);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--accent-solid);
+  cursor: pointer;
+  font: 500 1rem var(--sans);
+}
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.contact-status {
+  margin: 12px 0 0;
 }
 
 @media (hover: hover) {
@@ -511,7 +571,8 @@ button:focus-visible {
   .project-filter button:hover,
   .console-shortcuts button:hover,
   .intro-links a:hover,
-  .contact a:hover {
+  .contact a:hover,
+  .contact-form button:not(:disabled):hover {
     border-color: var(--accent);
   }
 
@@ -543,6 +604,16 @@ button:focus-visible {
 
   .tag-list a {
     margin-left: 0;
+  }
+}
+
+@media (min-width: 600px) {
+  .contact-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-form .wide {
+    grid-column: 1 / -1;
   }
 }
 
@@ -595,6 +666,11 @@ button:focus-visible {
 
   .section {
     gap: 48px;
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 80px;
   }
 
   .section-profile {
