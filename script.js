@@ -1,7 +1,6 @@
+const currentYear = document.querySelector("#current-year");
 const languageKey = "vojtech-language";
 const languageButtons = document.querySelectorAll(".language-toggle");
-const contactForm = document.querySelector(".contact-form");
-const contactStatus = document.querySelector(".contact-status");
 
 function applyLanguage(language) {
   document.documentElement.lang = language === "en" ? "en" : "cs";
@@ -18,8 +17,13 @@ function applyLanguage(language) {
     const english = language === "en";
     button.textContent = english ? "CS" : "EN";
     button.setAttribute("aria-label", english ? "Switch to Czech" : "Přepnout do angličtiny");
+    button.setAttribute("aria-pressed", String(english));
   });
   document.dispatchEvent(new CustomEvent("languagechange", { detail: language }));
+}
+
+if (currentYear) {
+  currentYear.textContent = new Date().getFullYear();
 }
 
 let savedLanguage = "cs";
@@ -42,43 +46,12 @@ languageButtons.forEach((button) => {
   });
 });
 
-if (contactForm instanceof HTMLFormElement && contactStatus instanceof HTMLElement) {
-  contactForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const submitButton = contactForm.querySelector("button[type='submit']");
-    if (!(submitButton instanceof HTMLButtonElement)) {
-      return;
-    }
-
-    submitButton.disabled = true;
-    contactStatus.hidden = true;
-
-    try {
-      const response = await fetch(contactForm.action, {
-        method: contactForm.method,
-        body: new FormData(contactForm),
-        headers: {
-          Accept: "application/json",
-        },
-      });
-
-      if (!response.ok) {
-        throw new Error(`Form submission failed with status ${response.status}`);
-      }
-
-      contactForm.reset();
-      contactStatus.textContent = document.documentElement.lang === "en"
-        ? "Thank you. Your message has been sent."
-        : "Děkuji. Vaše zpráva byla odeslána.";
-      contactStatus.hidden = false;
-    } catch (error) {
-      console.error("Unable to submit the contact form:", error);
-      contactStatus.textContent = document.documentElement.lang === "en"
-        ? "The message could not be sent. Please try again."
-        : "Zprávu se nepodařilo odeslat. Zkuste to prosím znovu.";
-      contactStatus.hidden = false;
-    } finally {
-      submitButton.disabled = false;
-    }
+// V navigaci se zvýrazní sekce, která je právě na obrazovce.
+const sectionLinks = document.querySelectorAll('.site-nav a[href^="#"]');
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    const link = document.querySelector(`.site-nav a[href="#${entry.target.id}"]`);
+    link.classList.toggle("is-current", entry.isIntersecting);
   });
-}
+}, { rootMargin: "-45% 0px -54% 0px" });
+sectionLinks.forEach((link) => sectionObserver.observe(document.querySelector(link.hash)));

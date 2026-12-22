@@ -1,0 +1,254 @@
+.cat-card {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--panel);
+}
+
+.cat-open {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 3px;
+  background: #101214;
+  cursor: zoom-in;
+}
+
+.cat-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: opacity 250ms ease;
+}
+
+.cat-page .cat-image {
+  max-height: 65svh;
+  object-fit: contain;
+}
+
+.cat-card.is-loading .cat-image {
+  opacity: 0;
+}
+
+.cat-card.is-loading .cat-open::after {
+  position: absolute;
+  inset: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  animation: pulse 1s infinite alternate;
+  content: "";
+}
+
+.cat-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.cat-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  font: 600 1rem var(--sans);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.cat-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cat-favourite[aria-pressed="true"] {
+  color: #e39a83 !important;
+}
+
+.cat-date {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.cat-controls .cat-random {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+.cat-error {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.cat-error:empty {
+  display: none;
+}
+
+.cat-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+  margin-bottom: 12px;
+}
+
+.cat-section-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr));
+  gap: 12px;
+}
+
+.cat-thumbnail {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  background: var(--panel);
+  cursor: zoom-in;
+  font: 0.8rem var(--sans);
+  transition: border-color 220ms ease;
+}
+
+.cat-thumbnail img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.cat-thumbnail span {
+  display: block;
+  padding: 9px 10px;
+}
+
+.cat-viewer {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 16px;
+  border: 0;
+  background: rgba(12, 13, 15, 0.96);
+  cursor: zoom-out;
+}
+
+.cat-viewer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cat-viewer button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--background);
+  background: var(--ink);
+  cursor: pointer;
+  font-size: 1.3rem;
+}
+
+/* Úvodní stránka */
+.intro-cat .cat-card {
+  padding: 0 14px 10px;
+  overflow: hidden;
+}
+
+.intro-cat .window-bar {
+  margin: 0 -14px 14px;
+}
+
+.cat-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  margin-top: 6px;
+}
+
+.cat-more button,
+.cat-more a {
+  padding: 10px 2px;
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font: 0.85rem var(--sans);
+}
+
+.cat-page {
+  padding-right: var(--gutter);
+  padding-left: var(--gutter);
+  padding-bottom: 64px;
+}
+
+.cat-page h1 {
+  margin: clamp(32px, 5vw, 52px) 0 8px;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.cat-page-intro {
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+.cat-page .cat-card {
+  max-width: 760px;
+}
+
+.cat-page section {
+  margin-top: 48px;
+}
+
+@media (hover: hover) {
+  .cat-controls button:not(:disabled):hover,
+  .cat-thumbnail:hover {
+    border-color: var(--line-strong);
+  }
+
+  .cat-more button:hover,
+  .cat-more a:hover {
+    color: var(--ink);
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

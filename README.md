@@ -10,6 +10,7 @@ Open `index.html` directly in a browser, or serve the folder with any static web
 python -m http.server
 ```
 
-- `index.html`, `style.css`: the page and its styles
-- `script.js`: CS/EN language switch and the contact form
-- `cat.js`: fetches one new cat per day from The Cat API and remembers it in the browser until midnight
+- `index.html`, `style.css`, `script.js`: main page, styles and the CS/EN language switch
+- `extras.js`: dot grid at the top, tech stack filter and the console
+- `cat.html`, `cat.css`, `cat.js`: cat of the day, archive and favourites
+- `cats.js`: the list of cat IDs; the date picks one, so every visitor sees the same cat

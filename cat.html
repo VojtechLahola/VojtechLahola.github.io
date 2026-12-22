@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A new cat photo from The Cat API every day." />
+    <title>Kočka dne — Vojtech Lahola</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=8" />
+    <link rel="stylesheet" href="cat.css?v=8" />
+    <script src="script.js?v=8" defer></script>
+    <script src="cats.js?v=8" defer></script>
+    <script src="cat.js?v=8" defer></script>
+  </head>
+  <body data-title-cs="Kočka dne — Vojtech Lahola" data-title-en="Cat of the day — Vojtech Lahola">
+    <header class="site-header">
+      <a class="wordmark" href="index.html">← Vojtěch Lahola</a>
+      <button class="language-toggle" type="button" aria-label="Přepnout do angličtiny" aria-pressed="false">EN</button>
+    </header>
+
+    <main class="cat-page">
+      <h1 data-cs="Kočka dne" data-en="Cat of the day">Kočka dne</h1>
+      <p class="cat-page-intro" data-cs="Každý den jedna nová kočka, pro všechny stejná." data-en="One new cat every day, the same for everyone.">Každý den jedna nová kočka, pro všechny stejná.</p>
+      <div class="cat-card is-loading">
+        <button class="cat-open" type="button"><img class="cat-image" alt="" /></button>
+        <div class="cat-controls">
+          <button class="cat-previous" type="button">←</button>
+          <p class="cat-date" aria-live="polite"></p>
+          <button class="cat-favourite" type="button">♡</button>
+          <button class="cat-next" type="button">→</button>
+        </div>
+        <div class="cat-controls"><button class="cat-random" type="button" data-cs="Náhodná kočka" data-en="Random cat">Náhodná kočka</button></div>
+        <p class="cat-error" role="alert"></p>
+      </div>
+
+      <section class="cat-favourites" hidden>
+        <div class="cat-section-heading"><h2 data-cs="Vaše oblíbené" data-en="Your favourites">Vaše oblíbené</h2></div>
+        <div class="cat-grid cat-favourites-list"></div>
+      </section>
+
+      <section>
+        <div class="cat-section-heading"><h2 data-cs="Předchozí kočky" data-en="Previous cats">Předchozí kočky</h2></div>
+        <div class="cat-grid cat-archive" data-days="30"></div>
+      </section>
+    </main>
+    <dialog class="cat-viewer"><img alt="" /><button type="button">×</button></dialog>
+  </body>
+</html>
