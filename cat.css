@@ -231,6 +231,14 @@
   margin-top: 48px;
 }
 
+/* Fotka se zmenší, aby se úvod vešel na jednu obrazovku. */
+@media (min-width: 900px) {
+  .intro-cat .cat-image {
+    height: clamp(200px, 100svh - 380px, 460px);
+    aspect-ratio: auto;
+  }
+}
+
 @media (hover: hover) {
   .cat-controls button:not(:disabled):hover,
   .cat-thumbnail:hover {

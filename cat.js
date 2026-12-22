@@ -138,21 +138,23 @@ function renderFavourites() {
   favouritesList.replaceChildren(...favourites.map((url) => createThumbnail({ url })));
 }
 
-async function showRandomCat() {
-  randomButton.disabled = true;
-  let url;
+async function randomCatUrl() {
   try {
     const response = await fetch(catApiUrl, { signal: AbortSignal.timeout(6000) });
     if (!response.ok) {
       throw new Error(`Cat API request failed with status ${response.status}`);
     }
-    url = (await response.json())[0].url;
+    return (await response.json())[0].url;
   } catch (error) {
     // Když API neodpovídá, vybere se kočka z vlastního seznamu.
     console.error("Unable to load a random cat:", error);
-    url = catForDay(Math.floor(Math.random() * catIds.length)).url;
+    return catForDay(Math.floor(Math.random() * catIds.length)).url;
   }
-  showCat({ url });
+}
+
+async function showRandomCat() {
+  randomButton.disabled = true;
+  showCat({ url: await randomCatUrl() });
   randomButton.disabled = false;
 }
 

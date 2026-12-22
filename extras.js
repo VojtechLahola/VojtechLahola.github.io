@@ -177,13 +177,18 @@ function printLine(text, className = "") {
   consoleOutput.append(line);
 }
 
-function printCat() {
-  const cat = catForDay(currentDay());
+async function printCat(argument) {
+  const isToday = argument === "today";
   const picture = document.createElement("img");
-  picture.src = cat.url;
-  picture.alt = translatedText("Dnešní kočka", "Today’s cat");
+  picture.alt = isToday ? translatedText("Dnešní kočka", "Today’s cat") : translatedText("Náhodná kočka", "Random cat");
   picture.addEventListener("load", scrollConsole);
+  picture.addEventListener("error", () => {
+    const message = document.createElement("p");
+    message.textContent = translatedText("Tahle kočka utekla. Zkuste cat znovu.", "This cat ran away. Try cat again.");
+    picture.replaceWith(message);
+  });
   consoleOutput.append(picture);
+  picture.src = isToday ? catForDay(currentDay()).url : await randomCatUrl();
 }
 
 function printProjects() {
@@ -202,6 +207,51 @@ function openProject(argument) {
   window.open(link.href, "_blank", "noopener");
 }
 
+function filterProjects(argument) {
+  const button = techButtons.find(({ dataset }) => dataset.tech.toLowerCase() === argument.toLowerCase());
+  if (!button) {
+    const names = techButtons.map(({ dataset }) => dataset.tech).join(", ");
+    printLine(translatedText(`Vyberte technologii: ${names}`, `Pick a technology: ${names}`));
+    return;
+  }
+  selectTech(button.dataset.tech);
+  document.querySelector("#projects").scrollIntoView();
+}
+
+const jokes = [
+  ["Existuje 10 druhů lidí: ti, kteří rozumí binární soustavě, a ti ostatní.", "There are 10 kinds of people: those who understand binary and those who don’t."],
+  ["U mě to funguje.", "It works on my machine."],
+  ["To není chyba, to je funkce.", "It’s not a bug, it’s a feature."],
+  ["V programování jsou těžké dvě věci: mazání cache, pojmenování a chyby o jedničku.", "There are two hard things in programming: cache invalidation, naming things and off-by-one errors."],
+  ["Kočka na klávesnici je taky code review.", "A cat on the keyboard counts as a code review."],
+];
+let jokeIndex = Math.floor(Math.random() * jokes.length);
+
+function printJoke() {
+  printLine(translatedText(...jokes[jokeIndex]));
+  jokeIndex = (jokeIndex + 1) % jokes.length;
+}
+
+// Hra běží, dokud je tajné číslo nastavené. Čísla se pak berou jako tipy.
+let secretNumber = null;
+let guessCount = 0;
+
+function startGuessing() {
+  secretNumber = 1 + Math.floor(Math.random() * 100);
+  guessCount = 0;
+  printLine(translatedText("Myslím si číslo od 1 do 100. Napište tip.", "I’m thinking of a number from 1 to 100. Type a guess."));
+}
+
+function checkGuess(guess) {
+  guessCount += 1;
+  if (guess === secretNumber) {
+    printLine(translatedText(`Správně! Počet pokusů: ${guessCount}`, `Correct! Guesses: ${guessCount}`));
+    secretNumber = null;
+  } else {
+    printLine(guess < secretNumber ? translatedText("Víc.", "Higher.") : translatedText("Míň.", "Lower."));
+  }
+}
+
 const commands = {
   help: {
     about: ["vypíše příkazy", "lists the commands"],
@@ -211,15 +261,34 @@ const commands = {
       }
     }),
   },
+  about: {
+    about: ["kdo jsem", "who I am"],
+    run: () => printLine(document.querySelector(".intro-summary").textContent),
+  },
   projects: { about: ["moje projekty", "my projects"], run: printProjects },
   open: { about: ["otevře projekt", "opens a project"], run: openProject },
+  filter: { about: ["filtruje projekty", "filters projects"], run: filterProjects },
   stack: {
     about: ["s čím pracuji", "what I work with"],
     run: () => document.querySelectorAll(".tech-grid p").forEach((group) => {
       printLine([...group.children].map((item) => item.dataset.tech || item.textContent).join(", "));
     }),
   },
-  cat: { about: ["kočka dne", "cat of the day"], run: printCat },
+  cat: { about: ["náhodná kočka", "random cat"], run: printCat },
+  joke: { about: ["vtip o programování", "programming joke"], run: printJoke },
+  guess: { about: ["hádání čísla", "guess the number"], run: startGuessing },
+  dice: {
+    about: ["hodí kostkou", "rolls a die"],
+    run: () => printLine(String(1 + Math.floor(Math.random() * 6))),
+  },
+  date: {
+    about: ["datum a čas", "date and time"],
+    run: () => printLine(new Date().toLocaleString(translatedText("cs-CZ", "en-GB"), { dateStyle: "full", timeStyle: "short" })),
+  },
+  history: {
+    about: ["předchozí příkazy", "previous commands"],
+    run: () => consoleHistory.forEach((entry, index) => printLine(`${index + 1}  ${entry}`)),
+  },
   lang: {
     about: ["přepne jazyk", "switches the language"],
     run: () => {
@@ -230,6 +299,7 @@ const commands = {
   clear: { about: ["vyčistí konzoli", "clears the console"], run: () => consoleOutput.replaceChildren() },
   meow: { run: () => printLine(" /\\_/\\\n( o.o )\n > ^ <") },
   sudo: { run: () => printLine(translatedText("Tady velí kočka.", "The cat is in charge here.")) },
+  echo: { run: (argument) => printLine(argument) },
 };
 
 function scrollConsole() {
@@ -243,7 +313,9 @@ function runCommand(text) {
   }
   printLine(`$ ${text.trim()}`, "is-command");
   const key = name.toLowerCase();
-  if (Object.hasOwn(commands, key)) {
+  if (secretNumber !== null && /^\d+$/.test(key)) {
+    checkGuess(Number(key));
+  } else if (Object.hasOwn(commands, key)) {
     commands[key].run(rest.join(" "));
   } else {
     printLine(translatedText(`Příkaz ${name} neznám. Zkuste help.`, `I don’t know ${name}. Try help.`));
