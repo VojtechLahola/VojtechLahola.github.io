@@ -314,6 +314,16 @@ button:focus-visible {
   transition: background-color 150ms ease, color 150ms ease;
 }
 
+.project-links {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.project-links a {
+  margin-left: 0;
+}
+
 /* Technologie */
 .tech-grid {
   display: grid;
@@ -602,7 +612,8 @@ button:focus-visible {
     font-size: 0.875rem;
   }
 
-  .tag-list a {
+  .tag-list a,
+  .project-links {
     margin-left: 0;
   }
 }
